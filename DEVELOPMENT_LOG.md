@@ -52,6 +52,13 @@ Running the real container found three faults that the development setup had hid
 - **The `creditwise/data` source folder was missing from git,** because the ignore rule `data/` matched it. The rule now covers only the top-level folder.
 - **Some `.env` values were ignored** outside Docker: the API key and the risk limits. The file is now loaded for all settings.
 
+## 9. Full rebuild
+
+- Rebuilt everything from the raw files in a separate folder. LightGBM, XGBoost and logistic regression gave identical results.
+- CatBoost and random forest changed slightly. The cause was not traced. CatBoost's change was enough to win the near-tie, so the rebuild chose **CatBoost instead of LightGBM**, with the same ROC-AUC to three decimals and a Low limit of 13.1% instead of 13.2%.
+- Kept the original LightGBM model. The rebuild was a check, not a new selection.
+- CatBoost is not a runtime package, so deploying that rebuild would have failed. The pipeline now warns about this.
+
 ## Open items
 
 See the limitations in [MODEL_CARD.md](MODEL_CARD.md#limitations) and the next steps in [README.md](README.md#limitations-and-next-steps).

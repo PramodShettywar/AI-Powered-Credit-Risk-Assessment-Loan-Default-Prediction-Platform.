@@ -52,7 +52,7 @@ The rule was written in code before the test period was scored:
 2. Prefer logistic regression if it qualifies, because it is simplest. It did not qualify (0.6762 against 0.6816).
 3. Otherwise take the lowest validation log loss among models that support direction rules and exact SHAP values.
 
-LightGBM won, but the three boosted models are statistically tied.
+LightGBM won, but the three boosted models are statistically tied. A later full rebuild reproduced LightGBM exactly but chose CatBoost, because tiny run-to-run differences decide the tie.
 
 Tuning used Optuna with three time-ordered folds: 12 trials for LightGBM and XGBoost, 8 for CatBoost and logistic regression, and 6 for random forest. Each trial used 60,000 rows per fold (30,000 for random forest).
 
@@ -130,7 +130,7 @@ Removing a protected field does not remove a difference in outcomes. Income, hom
 3. **Old, US-only data.** The training period, 2012 to 2014, had no recession. Expect a refit before any other use.
 4. **The label is approximate.** The last payment date stands in for the default date.
 5. **Outcomes overlap in time.** Splits are ordered by issue date, but 36-month outcomes for training loans were not known when the test loans were issued. A live system would have to train on older loans.
-6. **The test period was scored more than once.** After the first full evaluation, models were refitted with the same settings to handle missing inputs better. ROC-AUC went from 0.6900 to 0.6899. The change was made for reliable scoring, not to improve the result, but the test is not strictly single-use.
+6. **The test period was scored more than once.** After the first full evaluation, models were refitted with the same settings to handle missing inputs better. ROC-AUC went from 0.6900 to 0.6899. The change was made for reliable scoring, not to improve the result, but the test is not strictly single-use. A later rebuild scored it again as a check and changed nothing in the shipped model.
 7. **Recoveries may be incomplete** for recent defaults, so observed loss given default may be slightly high.
 8. **Borrower segments overlap.** Clustering is weak (silhouette 0.17), so segments are descriptive only.
 9. **Verification steps are written rules,** not learned from data.

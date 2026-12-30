@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import time
+from pathlib import Path
 
 import joblib
 import numpy as np
@@ -52,6 +53,15 @@ def select_champion(val: dict[str, dict]) -> tuple[str, list[str], str]:
         f"{MODEL_NAMES[pick]} has the lowest validation log loss among models within "
         f"{AUC_TOLERANCE} ROC-AUC of the best that also enforce monotonic risk directions "
         "and support exact SHAP values.")
+
+
+def serving_package_warning(champion: str, requirements: str) -> str | None:
+    """The app image installs requirements.txt only, so the chosen model's package must be listed there."""
+    package = {"xgboost": "xgboost-cpu", "catboost": "catboost"}.get(champion)
+    listed = {line.split("==")[0].strip() for line in requirements.splitlines()}
+    if package and package not in listed:
+        return f"WARNING: add {package} (version in requirements-dev.txt) to requirements.txt before deploying this model."
+    return None
 
 
 def derive_bands(y, p, rules: dict) -> dict:
@@ -157,6 +167,8 @@ def main() -> None:
     test.to_parquet(WORK / "test_scored.parquet", index=False)
 
     global_explanation(bundle, test)
+    if warning := serving_package_warning(champion, (Path(__file__).resolve().parents[3] / "requirements.txt").read_text()):
+        print(warning)
     print(f"champion={champion} ({reason}) bands={bands} in {time.time() - t0:.0f}s")
     for n, r in results.items():
         t = r["test"]

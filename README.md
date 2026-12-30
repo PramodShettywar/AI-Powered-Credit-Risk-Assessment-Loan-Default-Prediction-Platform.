@@ -98,6 +98,10 @@ python scripts/run_pipeline.py
 python scripts/make_figures.py
 ```
 
+A full run took about 9 minutes on 4 processor cores. Results are written over `artifacts/`.
+
+The top models are so close that a rebuild can choose a different one. Ours chose CatBoost. If the pipeline prints a warning, add the named package to `requirements.txt` before you deploy.
+
 Add `--quick` for a short trial run. If the download fails, `scripts/download_data.py` prints the page to download from by hand.
 
 ## Test it

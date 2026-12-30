@@ -1,4 +1,6 @@
 """Model training, calibration, selection and reproducibility."""
+from pathlib import Path
+
 import numpy as np
 import pytest
 from sklearn.metrics import roc_auc_score
@@ -62,3 +64,11 @@ def test_metrics_on_known_values():
 def test_psi_detects_shift_only_when_present():
     x = np.random.default_rng(0).normal(size=20_000)
     assert psi(x[:10_000], x[10_000:]) < 0.01 < 0.25 < psi(x, x + 1)
+
+
+def test_warns_when_the_chosen_model_cannot_be_deployed():
+    from creditwise.models.evaluate import serving_package_warning
+    runtime = (Path(__file__).parents[2] / "requirements.txt").read_text()
+    assert serving_package_warning("lightgbm", runtime) is None
+    assert "add catboost" in serving_package_warning("catboost", runtime)
+    assert serving_package_warning("catboost", runtime + "catboost==1.2.10\n") is None
