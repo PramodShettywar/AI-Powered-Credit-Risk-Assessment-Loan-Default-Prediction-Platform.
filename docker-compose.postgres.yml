@@ -1,0 +1,24 @@
+# Adds PostgreSQL to docker-compose.yml. Set POSTGRES_PASSWORD in .env first (letters and digits only).
+services:
+  app:
+    environment:
+      CREDITWISE_DATABASE_URL: postgresql+psycopg://creditwise:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/creditwise
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_USER: creditwise
+      POSTGRES_DB: creditwise
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U creditwise"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+volumes:
+  pgdata:

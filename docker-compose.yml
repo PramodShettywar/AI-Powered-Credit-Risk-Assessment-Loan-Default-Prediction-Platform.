@@ -1,0 +1,16 @@
+# Start with SQLite:      docker compose up --build
+# Start with PostgreSQL:  docker compose -f docker-compose.yml -f docker-compose.postgres.yml up --build
+services:
+  app:
+    build: .
+    ports:
+      # Local machine only, because the API has no sign-in yet
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - runtime:/app/runtime
+    restart: unless-stopped
+volumes:
+  runtime:

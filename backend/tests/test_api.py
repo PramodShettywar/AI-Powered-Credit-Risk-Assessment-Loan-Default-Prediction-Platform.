@@ -1,4 +1,8 @@
 """HTTP API behaviour and edge cases."""
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
 
 from creditwise.analytics.bands import DIMENSIONS
@@ -93,3 +97,13 @@ def test_reports_quote_api_numbers_and_escape_text(client, borrower):
     assert f"{r['result']['probability_of_default'] * 100:.1f}%" in text and "Suggested verification" in text
     assert "Expected credit loss" in client.get("/api/reports/portfolio").text
     assert "LightGBM" in client.get("/api/reports/model").text
+
+
+def test_server_starts_without_training_packages():
+    """The deployed image installs requirements.txt only, so these must never be needed to serve."""
+    code = ("import sys\n"
+            "for m in ('pyarrow', 'optuna', 'xgboost', 'catboost', 'matplotlib'): sys.modules[m] = None\n"
+            "import creditwise.api.main\n"
+            "from creditwise.scoring.engine import get_engine; get_engine()\n")
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=Path(__file__).parents[1])
+    assert done.returncode == 0, done.stderr[-800:]

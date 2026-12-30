@@ -5,11 +5,11 @@ from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from .paths import ROOT
+from .paths import ROOT  # importing paths also loads .env
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=ROOT / ".env", env_prefix="CREDITWISE_", extra="ignore")
+    model_config = SettingsConfigDict(env_prefix="CREDITWISE_", extra="ignore")
 
     database_url: str = f"sqlite:///{ROOT / 'runtime' / 'creditwise.db'}"
     cors_origins: str = "http://localhost:5173"

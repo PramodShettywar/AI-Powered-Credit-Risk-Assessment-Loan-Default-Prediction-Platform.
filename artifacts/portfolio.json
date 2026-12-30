@@ -141,7 +141,7 @@
     "Loan purpose",
     "FICO score"
    ],
-   "segment": "Small business / Under 680",
+   "segment": "Loan purpose: Small business; FICO score: Under 680",
    "loans": 979,
    "funded": 13728825.0,
    "observed_default_rate": 0.3003064351378958,
@@ -155,7 +155,7 @@
     "FICO score",
     "Debt-to-income ratio"
    ],
-   "segment": "Under 680 / 30 and over",
+   "segment": "FICO score: Under 680; Debt-to-income ratio: 30 and over",
    "loans": 15254,
    "funded": 206460350.0,
    "observed_default_rate": 0.2948079192342992,
@@ -169,7 +169,7 @@
     "FICO score",
     "Debt-to-income ratio"
    ],
-   "segment": "Under 680 / 25-30",
+   "segment": "FICO score: Under 680; Debt-to-income ratio: 25-30",
    "loans": 16318,
    "funded": 226119050.0,
    "observed_default_rate": 0.2650447358744944,
@@ -183,7 +183,7 @@
     "Annual income",
     "Debt-to-income ratio"
    ],
-   "segment": "Under $30K / 30 and over",
+   "segment": "Annual income: Under $30K; Debt-to-income ratio: 30 and over",
    "loans": 4220,
    "funded": 30226100.0,
    "observed_default_rate": 0.2609004739336493,
@@ -197,7 +197,7 @@
     "Annual income",
     "Debt-to-income ratio"
    ],
-   "segment": "$30K-50K / 30 and over",
+   "segment": "Annual income: $30K-50K; Debt-to-income ratio: 30 and over",
    "loans": 14266,
    "funded": 162951050.0,
    "observed_default_rate": 0.256063367447077,
@@ -211,7 +211,7 @@
     "FICO score",
     "Debt-to-income ratio"
    ],
-   "segment": "700-719 / 30 and over",
+   "segment": "FICO score: 700-719; Debt-to-income ratio: 30 and over",
    "loans": 8401,
    "funded": 134147250.0,
    "observed_default_rate": 0.20354719676229022,

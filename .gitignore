@@ -5,10 +5,10 @@ __pycache__/
 .pytest_cache/
 catboost_info/
 # Data is downloaded, never committed
-data/
+/data/
 # Local runtime state and secrets
 .env
-runtime/
+/runtime/
 *.log
 # Frontend
 node_modules/

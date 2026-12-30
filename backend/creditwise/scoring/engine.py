@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from ..analytics.bands import HOME_LABELS, PURPOSE_LABELS
-from ..data.prepare import apply_valid_ranges
+from ..data.schema import apply_valid_ranges
 from ..features.pipeline import DERIVED_FROM, FEATURE_LABELS, MODEL_INPUTS, NUMERIC_INPUTS
 from ..paths import ARTIFACTS_DIR, CONFIG_DIR
 from .explain import Explainer
@@ -48,7 +48,7 @@ def format_value(feature: str, value) -> str:
     if feature == "credit_history_years":
         return f"{value:.1f} years"
     if feature == "emp_length":
-        return "10+ years" if value >= 10 else f"{value:.0f} years"
+        return "10+ years" if value >= 10 else f"{value:g} year{'' if value == 1 else 's'}"
     return f"{value:,.0f}"
 
 

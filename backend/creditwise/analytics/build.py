@@ -143,7 +143,7 @@ def watchlist(test: pd.DataFrame, dims: pd.DataFrame) -> list[dict]:
             rate = r["k"] / r["n"]
             high, under = wilson_low(r["k"], r["n"]) > 1.4 * base, wilson_low(r["k"], r["n"]) > 1.1 * r["pd"]
             if high or under:
-                rows.append({"dimensions": [DIMENSIONS[a], DIMENSIONS[b]], "segment": f"{x} / {y}", "loans": int(r["n"]),
+                rows.append({"dimensions": [DIMENSIONS[a], DIMENSIONS[b]], "segment": f"{DIMENSIONS[a]}: {x}; {DIMENSIONS[b]}: {y}", "loans": int(r["n"]),
                              "funded": float(r["f"]), "observed_default_rate": float(rate), "mean_pd": float(r["pd"]),
                              "reasons": [t for t, on in (("Default rate well above average", high),
                                                          ("Model under-predicts this group", under)) if on]})
