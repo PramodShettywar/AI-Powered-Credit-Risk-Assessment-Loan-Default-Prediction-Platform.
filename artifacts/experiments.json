@@ -1,0 +1,55 @@
+{
+ "note": "Uncalibrated LightGBM, trained on the training split, compared on validation",
+ "variants": [
+  {
+   "name": "Reference (production feature set)",
+   "why": "Baseline for the comparisons below",
+   "roc_auc": 0.6815861153414272,
+   "pr_auc": 0.29071653716758655,
+   "brier": 0.13106654713669671,
+   "ece": 0.007870548391152777,
+   "mean_pd": 0.16179027882075608,
+   "default_rate": 0.167093763487268
+  },
+  {
+   "name": "Without monotonic constraints",
+   "why": "Cost of guaranteeing sensible risk directions",
+   "roc_auc": 0.6823796883812671,
+   "pr_auc": 0.2911764974802291,
+   "brier": 0.13098868568978944,
+   "ece": 0.0075913255517894495,
+   "mean_pd": 0.16172302466599908,
+   "default_rate": 0.167093763487268
+  },
+  {
+   "name": "With class weighting",
+   "why": "Common imbalance fix; distorts probabilities",
+   "roc_auc": 0.6817263354780231,
+   "pr_auc": 0.2909656783624859,
+   "brier": 0.23922309028947572,
+   "ece": 0.3209927246462225,
+   "mean_pd": 0.48808648813349065,
+   "default_rate": 0.167093763487268
+  },
+  {
+   "name": "Plus lender interest rate and sub-grade",
+   "why": "Value of the lender's own pricing, excluded as circular",
+   "roc_auc": 0.6984534057458979,
+   "pr_auc": 0.3060187618281603,
+   "brier": 0.12969076258829362,
+   "ece": 0.015366743625185916,
+   "mean_pd": 0.1517270198620821,
+   "default_rate": 0.167093763487268
+  },
+  {
+   "name": "Without home ownership and employment length",
+   "why": "Cost of removing possible proxy features",
+   "roc_auc": 0.6795360480607917,
+   "pr_auc": 0.2887661216735052,
+   "brier": 0.13125295051714192,
+   "ece": 0.0072320178104805285,
+   "mean_pd": 0.16119182545334007,
+   "default_rate": 0.167093763487268
+  }
+ ]
+}

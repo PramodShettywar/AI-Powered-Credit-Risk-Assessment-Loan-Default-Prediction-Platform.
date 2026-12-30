@@ -1,0 +1,311 @@
+{
+ "high_threshold": 0.223,
+ "groups": {
+  "income_band": {
+   "label": "Annual income",
+   "groups": [
+    {
+     "group": "Under $30K",
+     "order": 0,
+     "n": 18503,
+     "observed_default_rate": 0.220072420688537,
+     "mean_pd": 0.22977194912838916,
+     "calibration_ratio": 0.9577862812382186,
+     "roc_auc": 0.6402181732215588,
+     "flag_rate": 0.47954385775279684,
+     "false_positive_rate": 0.4373917261451043,
+     "true_positive_rate": 0.6289292730844793
+    },
+    {
+     "group": "$30K-50K",
+     "order": 1,
+     "n": 78177,
+     "observed_default_rate": 0.20270667843483378,
+     "mean_pd": 0.2057728465907904,
+     "calibration_ratio": 0.9850992577166697,
+     "roc_auc": 0.6648085260514646,
+     "flag_rate": 0.3599652071581156,
+     "false_positive_rate": 0.31403818386009946,
+     "true_positive_rate": 0.5406070549630845
+    },
+    {
+     "group": "$50K-75K",
+     "order": 2,
+     "n": 107041,
+     "observed_default_rate": 0.18032342747171645,
+     "mean_pd": 0.17355928675271187,
+     "calibration_ratio": 1.0389730843307865,
+     "roc_auc": 0.6870311677142481,
+     "flag_rate": 0.2524826935473323,
+     "false_positive_rate": 0.20997503960610447,
+     "true_positive_rate": 0.44570510827893484
+    },
+    {
+     "group": "$75K-100K",
+     "order": 3,
+     "n": 64962,
+     "observed_default_rate": 0.15846187001631723,
+     "mean_pd": 0.1473655493843255,
+     "calibration_ratio": 1.0752979287109554,
+     "roc_auc": 0.6995391536247794,
+     "flag_rate": 0.17154644253563622,
+     "false_positive_rate": 0.13785029633423576,
+     "true_positive_rate": 0.3504954342335341
+    },
+    {
+     "group": "$100K-150K",
+     "order": 4,
+     "n": 49032,
+     "observed_default_rate": 0.13676782509381627,
+     "mean_pd": 0.12870900823188017,
+     "calibration_ratio": 1.062612687119906,
+     "roc_auc": 0.7001622114540513,
+     "flag_rate": 0.1166789035731767,
+     "false_positive_rate": 0.09311061758729859,
+     "true_positive_rate": 0.2654339397554429
+    },
+    {
+     "group": "$150K and over",
+     "order": 5,
+     "n": 21433,
+     "observed_default_rate": 0.12186814724956842,
+     "mean_pd": 0.10619392194635803,
+     "calibration_ratio": 1.1476000228254866,
+     "roc_auc": 0.6994953789277609,
+     "flag_rate": 0.05860122241403443,
+     "false_positive_rate": 0.0443122044524733,
+     "true_positive_rate": 0.16156202143950996
+    }
+   ],
+   "flag_rate_ratio": 0.12220200815134442,
+   "fpr_gap": 0.393079521692631,
+   "auc_gap": 0.0599440382324925
+  },
+  "home_ownership": {
+   "label": "Home ownership",
+   "groups": [
+    {
+     "group": "Mortgage",
+     "order": 0,
+     "n": 167276,
+     "observed_default_rate": 0.1473612472799445,
+     "mean_pd": 0.1476175462668273,
+     "calibration_ratio": 0.998263763398292,
+     "roc_auc": 0.691667550266717,
+     "flag_rate": 0.17432865443936965,
+     "false_positive_rate": 0.144679090768864,
+     "true_positive_rate": 0.3458823529411765
+    },
+    {
+     "group": "Own",
+     "order": 0,
+     "n": 36401,
+     "observed_default_rate": 0.1777973132606247,
+     "mean_pd": 0.17057630807769886,
+     "calibration_ratio": 1.0423329902276735,
+     "roc_auc": 0.668661340698326,
+     "flag_rate": 0.2528227246504217,
+     "false_positive_rate": 0.21634535066323632,
+     "true_positive_rate": 0.4215080346106304
+    },
+    {
+     "group": "Rent",
+     "order": 0,
+     "n": 135470,
+     "observed_default_rate": 0.20455451391451981,
+     "mean_pd": 0.19320693486068619,
+     "calibration_ratio": 1.0587327730343423,
+     "roc_auc": 0.6794724914671074,
+     "flag_rate": 0.32328928914150734,
+     "false_positive_rate": 0.2738425560742026,
+     "true_positive_rate": 0.5155714337266789
+    }
+   ],
+   "flag_rate_ratio": 0.5392342409558272,
+   "fpr_gap": 0.1291634653053386,
+   "auc_gap": 0.023006209568391056
+  },
+  "employment_band": {
+   "label": "Employment length",
+   "groups": [
+    {
+     "group": "Under 2 years",
+     "order": 0,
+     "n": 49234,
+     "observed_default_rate": 0.17936791648048098,
+     "mean_pd": 0.17124148137792217,
+     "calibration_ratio": 1.0474559962759498,
+     "roc_auc": 0.6802716453495274,
+     "flag_rate": 0.24862899622212292,
+     "false_positive_rate": 0.2089201296933396,
+     "true_positive_rate": 0.4303023440154003
+    },
+    {
+     "group": "2-4 years",
+     "order": 1,
+     "n": 77098,
+     "observed_default_rate": 0.1737528859373784,
+     "mean_pd": 0.17056879609993908,
+     "calibration_ratio": 1.0186674814517287,
+     "roc_auc": 0.6893225908119752,
+     "flag_rate": 0.24904666787724714,
+     "false_positive_rate": 0.20853348403503816,
+     "true_positive_rate": 0.4416990146312332
+    },
+    {
+     "group": "5-9 years",
+     "order": 2,
+     "n": 80134,
+     "observed_default_rate": 0.17469488606583972,
+     "mean_pd": 0.17105772878355213,
+     "calibration_ratio": 1.021262747425402,
+     "roc_auc": 0.6903265622775883,
+     "flag_rate": 0.25045548705917586,
+     "false_positive_rate": 0.20883042262039767,
+     "true_positive_rate": 0.44710336452603755
+    },
+    {
+     "group": "10+ years",
+     "order": 3,
+     "n": 113993,
+     "observed_default_rate": 0.16130815050046932,
+     "mean_pd": 0.1570196084753605,
+     "calibration_ratio": 1.0273121431568324,
+     "roc_auc": 0.694262487170395,
+     "flag_rate": 0.2032230049213548,
+     "false_positive_rate": 0.16751215940588882,
+     "true_positive_rate": 0.38889493147705023
+    },
+    {
+     "group": "Not reported",
+     "order": 4,
+     "n": 18689,
+     "observed_default_rate": 0.2257477660656001,
+     "mean_pd": 0.2080430548776057,
+     "calibration_ratio": 1.085101188301673,
+     "roc_auc": 0.66123362031079,
+     "flag_rate": 0.4003959548397453,
+     "false_positive_rate": 0.35031098825155493,
+     "true_positive_rate": 0.5721735008295805
+    }
+   ],
+   "flag_rate_ratio": 0.507555090067513,
+   "fpr_gap": 0.18279882884566612,
+   "auc_gap": 0.03302886685960493
+  },
+  "region": {
+   "label": "US region",
+   "groups": [
+    {
+     "group": "Midwest",
+     "order": 0,
+     "n": 61291,
+     "observed_default_rate": 0.1711670555220179,
+     "mean_pd": 0.1725085573247518,
+     "calibration_ratio": 0.992223563726126,
+     "roc_auc": 0.6928544526729697,
+     "flag_rate": 0.25653032255959274,
+     "false_positive_rate": 0.21507874015748032,
+     "true_positive_rate": 0.45724907063197023
+    },
+    {
+     "group": "Northeast",
+     "order": 0,
+     "n": 68302,
+     "observed_default_rate": 0.1761441831864367,
+     "mean_pd": 0.16361626819003366,
+     "calibration_ratio": 1.0765688836140204,
+     "roc_auc": 0.6846284342359451,
+     "flag_rate": 0.22631840941700096,
+     "false_positive_rate": 0.1884096603934531,
+     "true_positive_rate": 0.4036239714071981
+    },
+    {
+     "group": "South",
+     "order": 0,
+     "n": 122730,
+     "observed_default_rate": 0.17707976859773486,
+     "mean_pd": 0.16981489217101495,
+     "calibration_ratio": 1.0427811503092657,
+     "roc_auc": 0.6867119163722074,
+     "flag_rate": 0.2467937749531492,
+     "false_positive_rate": 0.20554075863639515,
+     "true_positive_rate": 0.4385036580315649
+    },
+    {
+     "group": "West",
+     "order": 0,
+     "n": 86825,
+     "observed_default_rate": 0.1679009501871581,
+     "mean_pd": 0.16684465306879953,
+     "calibration_ratio": 1.0063310216955108,
+     "roc_auc": 0.6972074265289467,
+     "flag_rate": 0.23830693924560897,
+     "false_positive_rate": 0.19838886043711157,
+     "true_positive_rate": 0.43613664425847165
+    }
+   ],
+   "flag_rate_ratio": 0.882228686101724,
+   "fpr_gap": 0.026669079764027215,
+   "auc_gap": 0.012578992293001634
+  }
+ },
+ "sensitivity": [
+  {
+   "feature": "term",
+   "change": "60-month term instead of 36",
+   "mean_pd_before": 0.16881413608692153,
+   "mean_pd_after": 0.2112206545902347,
+   "mean_change": 0.042406518503313194
+  },
+  {
+   "feature": "acc_open_past_24mths",
+   "change": "2 more accounts opened in 24 months",
+   "mean_pd_before": 0.16881413608692153,
+   "mean_pd_after": 0.19431969107004812,
+   "mean_change": 0.025505554983126576
+  },
+  {
+   "feature": "annual_inc",
+   "change": "Income 20% lower",
+   "mean_pd_before": 0.16881413608692153,
+   "mean_pd_after": 0.1876005101389661,
+   "mean_change": 0.018786374052044582
+  },
+  {
+   "feature": "fico_score",
+   "change": "FICO score 20 points lower",
+   "mean_pd_before": 0.16881413608692153,
+   "mean_pd_after": 0.1855408768002866,
+   "mean_change": 0.016726740713365065
+  },
+  {
+   "feature": "loan_amnt",
+   "change": "Loan amount 20% higher",
+   "mean_pd_before": 0.16881413608692153,
+   "mean_pd_after": 0.18162512532556388,
+   "mean_change": 0.012810989238642361
+  },
+  {
+   "feature": "inq_last_6mths",
+   "change": "1 more inquiry in 6 months",
+   "mean_pd_before": 0.16881413608692153,
+   "mean_pd_after": 0.17681097056473108,
+   "mean_change": 0.007996834477809576
+  },
+  {
+   "feature": "revol_util",
+   "change": "Utilisation 20 points higher",
+   "mean_pd_before": 0.16881413608692153,
+   "mean_pd_after": 0.17592928274568315,
+   "mean_change": 0.007115146658761613
+  },
+  {
+   "feature": "dti",
+   "change": "DTI 5 points higher",
+   "mean_pd_before": 0.16881413608692153,
+   "mean_pd_after": 0.1757637129894793,
+   "mean_change": 0.0069495769025577575
+  }
+ ]
+}

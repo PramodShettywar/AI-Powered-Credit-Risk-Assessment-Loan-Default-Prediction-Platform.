@@ -1,0 +1,11 @@
+{
+  "_comment": "Bands are PD cut-offs. 'auto' uses the values derived on the validation split (see artifacts/thresholds.json). Set numbers to override.",
+  "bands": { "low_max_pd": "auto", "high_min_pd": "auto" },
+  "band_rules": { "low_target_multiple_of_base_rate": 0.5, "high_target_multiple_of_base_rate": 1.75 },
+  "score": { "anchor_score": 650, "anchor_odds": 5.0, "points_to_double_odds": 50, "min": 300, "max": 850 },
+  "ecl_scenarios": {
+    "mild":   { "pd_multiplier": 0.8, "lgd_add": -0.05, "source": "assumed" },
+    "base":   { "pd_multiplier": 1.0, "lgd_add": 0.0,   "source": "observed LGD/EAD, model PD" },
+    "stress": { "pd_multiplier": 1.5, "lgd_add": 0.05,  "source": "assumed" }
+  }
+}

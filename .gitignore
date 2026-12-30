@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+catboost_info/
+# Data is downloaded, never committed
+data/
+# Local runtime state and secrets
+.env
+runtime/
+*.log
+# Frontend
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/

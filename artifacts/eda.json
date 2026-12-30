@@ -1,0 +1,336 @@
+{
+ "rows": 2260668,
+ "raw_columns_read": 41,
+ "issue_from": "2007-06-01",
+ "issue_to": "2018-12-01",
+ "labelled_loans": 805567,
+ "labelled_default_rate": 0.16139315537999943,
+ "class_balance_train": {
+  "defaults": 37899,
+  "non_defaults": 218385,
+  "default_rate": 0.14787891557803062
+ },
+ "status_counts": {
+  "Fully Paid": 1076751,
+  "Current": 878317,
+  "Charged Off": 268559,
+  "Late (31-120 days)": 21467,
+  "In Grace Period": 8436,
+  "Late (16-30 days)": 4349,
+  "Does not meet the credit policy. Status:Fully Paid": 1988,
+  "Does not meet the credit policy. Status:Charged Off": 761,
+  "Default": 40
+ },
+ "invalid_values_set_missing": {
+  "annual_inc": 1819,
+  "dti": 2563,
+  "revol_util": 2,
+  "bc_util": 12
+ },
+ "features": [
+  {
+   "feature": "loan_amnt",
+   "label": "Loan amount",
+   "missing": 0.0,
+   "missing_full_file": 0.0,
+   "p01": 2000.0,
+   "median": 13000.0,
+   "p99": 35000.0,
+   "outlier_share": 0.0,
+   "univariate_auc": 0.5191246196101538
+  },
+  {
+   "feature": "term",
+   "label": "Loan term",
+   "missing": 0.0,
+   "missing_full_file": 0.0,
+   "p01": 36.0,
+   "median": 36.0,
+   "p99": 60.0,
+   "outlier_share": 0.0,
+   "univariate_auc": 0.5617112679249255
+  },
+  {
+   "feature": "annual_inc",
+   "label": "Annual income",
+   "missing": 0.0,
+   "missing_full_file": 0.0008063988166329598,
+   "p01": 20000.0,
+   "median": 64513.5,
+   "p99": 240000.0,
+   "outlier_share": 0.012611009661157154,
+   "univariate_auc": 0.5655669138615469
+  },
+  {
+   "feature": "emp_length",
+   "label": "Employment length",
+   "missing": 0.04692060370526447,
+   "missing_full_file": 0.0649838897175525,
+   "p01": 0.0,
+   "median": 7.0,
+   "p99": 10.0,
+   "outlier_share": 0.0,
+   "univariate_auc": 0.5104810185610459
+  },
+  {
+   "feature": "dti",
+   "label": "Debt-to-income ratio",
+   "missing": 0.0,
+   "missing_full_file": 0.0018905916304384368,
+   "p01": 2.22,
+   "median": 17.03,
+   "p99": 33.74,
+   "outlier_share": 0.0,
+   "univariate_auc": 0.559802077698434
+  },
+  {
+   "feature": "fico_score",
+   "label": "FICO score",
+   "missing": 0.0,
+   "missing_full_file": 0.0,
+   "p01": 662.0,
+   "median": 692.0,
+   "p99": 797.0,
+   "outlier_share": 0.00037458444538090557,
+   "univariate_auc": 0.5826282084381731
+  },
+  {
+   "feature": "credit_history_years",
+   "label": "Length of credit history",
+   "missing": 0.0,
+   "missing_full_file": 1.4597455265434819e-05,
+   "p01": 4.333333333333333,
+   "median": 14.75,
+   "p99": 39.0,
+   "outlier_share": 0.002704031465093412,
+   "univariate_auc": 0.5364112516512216
+  },
+  {
+   "feature": "delinq_2yrs",
+   "label": "Delinquencies (last 2 years)",
+   "missing": 0.0,
+   "missing_full_file": 1.2828066748412415e-05,
+   "p01": 0.0,
+   "median": 0.0,
+   "p99": 4.0,
+   "outlier_share": 0.1845218585631565,
+   "univariate_auc": 0.5015941112724648
+  },
+  {
+   "feature": "inq_last_6mths",
+   "label": "Credit inquiries (last 6 months)",
+   "missing": 0.0,
+   "missing_full_file": 1.3270413877668016e-05,
+   "p01": 0.0,
+   "median": 0.0,
+   "p99": 4.0,
+   "outlier_share": 0.007815548376020352,
+   "univariate_auc": 0.5436031380361943
+  },
+  {
+   "feature": "open_acc",
+   "label": "Open credit accounts",
+   "missing": 0.0,
+   "missing_full_file": 1.2828066748412415e-05,
+   "p01": 3.0,
+   "median": 11.0,
+   "p99": 26.0,
+   "outlier_share": 0.0020289990791465718,
+   "univariate_auc": 0.5099195206590041
+  },
+  {
+   "feature": "total_acc",
+   "label": "Total credit accounts",
+   "missing": 0.0,
+   "missing_full_file": 1.2828066748412415e-05,
+   "p01": 6.0,
+   "median": 24.0,
+   "p99": 59.0,
+   "outlier_share": 8.974419003917529e-05,
+   "univariate_auc": 0.5155461409223592
+  },
+  {
+   "feature": "pub_rec",
+   "label": "Derogatory public records",
+   "missing": 0.0,
+   "missing_full_file": 1.2828066748412415e-05,
+   "p01": 0.0,
+   "median": 0.0,
+   "p99": 2.0,
+   "outlier_share": 0.13899814268545832,
+   "univariate_auc": 0.5036927067006283
+  },
+  {
+   "feature": "pub_rec_bankruptcies",
+   "label": "Bankruptcies on record",
+   "missing": 0.0,
+   "missing_full_file": 0.0006038038314338948,
+   "p01": 0.0,
+   "median": 0.0,
+   "p99": 1.0,
+   "outlier_share": 0.11111501303241716,
+   "univariate_auc": 0.5031596616904893
+  },
+  {
+   "feature": "revol_bal",
+   "label": "Revolving balance",
+   "missing": 0.0,
+   "missing_full_file": 0.0,
+   "p01": 566.8299999999999,
+   "median": 12202.5,
+   "p99": 76256.33999999997,
+   "outlier_share": 0.015127748903560114,
+   "univariate_auc": 0.5187228965233397
+  },
+  {
+   "feature": "revol_util",
+   "label": "Revolving utilisation",
+   "missing": 0.0005423670615411028,
+   "missing_full_file": 0.0007979942211771034,
+   "p01": 4.0,
+   "median": 58.9,
+   "p99": 97.4,
+   "outlier_share": 0.0,
+   "univariate_auc": 0.5364985810184087
+  },
+  {
+   "feature": "mths_since_last_delinq",
+   "label": "Months since last delinquency",
+   "missing": 0.530161851695775,
+   "missing_full_file": 0.5124600339368718,
+   "p01": 2.0,
+   "median": 31.0,
+   "p99": 81.0,
+   "outlier_share": 2.3411527836306598e-05,
+   "univariate_auc": 0.5015333309191204
+  },
+  {
+   "feature": "mort_acc",
+   "label": "Mortgage accounts",
+   "missing": 0.0,
+   "missing_full_file": 0.022130626876657695,
+   "p01": 0.0,
+   "median": 1.0,
+   "p99": 9.0,
+   "outlier_share": 0.0014281031980147025,
+   "univariate_auc": 0.5447646291347962
+  },
+  {
+   "feature": "acc_open_past_24mths",
+   "label": "Accounts opened (last 24 months)",
+   "missing": 0.0,
+   "missing_full_file": 0.022130626876657695,
+   "p01": 0.0,
+   "median": 4.0,
+   "p99": 12.0,
+   "outlier_share": 0.0005735824319895117,
+   "univariate_auc": 0.5665830689033912
+  },
+  {
+   "feature": "tot_cur_bal",
+   "label": "Total current balance",
+   "missing": 3.9019213060511e-06,
+   "missing_full_file": 0.031086386855566583,
+   "p01": 3566.0,
+   "median": 82523.0,
+   "p99": 639333.7999999989,
+   "outlier_share": 0.005166143809211656,
+   "univariate_auc": 0.5485961843335676
+  },
+  {
+   "feature": "total_rev_hi_lim",
+   "label": "Total revolving limit",
+   "missing": 3.9019213060511e-06,
+   "missing_full_file": 0.031086386855566583,
+   "p01": 3100.0,
+   "median": 22700.0,
+   "p99": 131600.0,
+   "outlier_share": 0.0172191787236035,
+   "univariate_auc": 0.5455475713763942
+  },
+  {
+   "feature": "bc_util",
+   "label": "Bankcard utilisation",
+   "missing": 0.008919792105632814,
+   "missing_full_file": 0.033655096635153856,
+   "p01": 0.5,
+   "median": 71.0,
+   "p99": 101.0,
+   "outlier_share": 0.0,
+   "univariate_auc": 0.5442732798134856
+  },
+  {
+   "feature": "mths_since_recent_inq",
+   "label": "Months since last inquiry",
+   "missing": 0.10022084874592249,
+   "missing_full_file": 0.13068482413162835,
+   "p01": 0.0,
+   "median": 6.0,
+   "p99": 23.0,
+   "outlier_share": 0.0,
+   "univariate_auc": 0.5417813330987972
+  }
+ ],
+ "censoring": [
+  {
+   "year": 2007,
+   "resolved_share": 1.0,
+   "naive_default_rate": 0.2620232172470978
+  },
+  {
+   "year": 2008,
+   "resolved_share": 1.0,
+   "naive_default_rate": 0.20727120768909318
+  },
+  {
+   "year": 2009,
+   "resolved_share": 1.0,
+   "naive_default_rate": 0.1369058890361674
+  },
+  {
+   "year": 2010,
+   "resolved_share": 1.0,
+   "naive_default_rate": 0.14014517029592408
+  },
+  {
+   "year": 2011,
+   "resolved_share": 1.0,
+   "naive_default_rate": 0.15178859168546568
+  },
+  {
+   "year": 2012,
+   "resolved_share": 1.0,
+   "naive_default_rate": 0.1619727546985965
+  },
+  {
+   "year": 2013,
+   "resolved_share": 0.999925823727506,
+   "naive_default_rate": 0.15595976380522833
+  },
+  {
+   "year": 2014,
+   "resolved_share": 0.9468401597426462,
+   "naive_default_rate": 0.1844977431948472
+  },
+  {
+   "year": 2015,
+   "resolved_share": 0.8918320094040537,
+   "naive_default_rate": 0.20185010624530683
+  },
+  {
+   "year": 2016,
+   "resolved_share": 0.6747243944043259,
+   "naive_default_rate": 0.23285853192541922
+  },
+  {
+   "year": 2017,
+   "resolved_share": 0.3817155455961621,
+   "naive_default_rate": 0.23132984095298278
+  },
+  {
+   "year": 2018,
+   "resolved_share": 0.11371814183772781,
+   "naive_default_rate": 0.15756951596292482
+  }
+ ]
+}

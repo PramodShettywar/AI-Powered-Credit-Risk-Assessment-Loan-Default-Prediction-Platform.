@@ -1,0 +1,906 @@
+{
+ "ecl": {
+  "cohort": "Out-of-time test loans issued 2015-01 to 2015-10",
+  "loans": 339148,
+  "funded": 5181056900.0,
+  "parameters": {
+   "36": {
+    "ead_factor": 0.5796900776488187,
+    "lgd": 0.892041064670148,
+    "n_defaults": 44245
+   },
+   "60": {
+    "ead_factor": 0.7788919346295647,
+    "lgd": 0.8912091365172926,
+    "n_defaults": 26924
+   }
+  },
+  "scenarios": {
+   "mild": {
+    "pd_multiplier": 0.8,
+    "lgd_add": -0.05,
+    "source": "assumed",
+    "ecl": 417499660.4626739,
+    "ecl_rate": 0.08058194853306357
+   },
+   "base": {
+    "pd_multiplier": 1.0,
+    "lgd_add": 0.0,
+    "source": "observed LGD/EAD, model PD",
+    "ecl": 552882735.54115,
+    "ecl_rate": 0.10671234580364287
+   },
+   "stress": {
+    "pd_multiplier": 1.5,
+    "lgd_add": 0.05,
+    "source": "assumed",
+    "ecl": 875816027.2457615,
+    "ecl_rate": 0.16904196270181118
+   }
+  },
+  "pd_weighted_funded": {
+   "36": 389055777.97366047,
+   "60": 506657480.41230243
+  },
+  "max_pd": 0.7563833742641962,
+  "realised_loss": 574376343.2017969,
+  "realised_loss_rate": 0.11086084447399079,
+  "by_risk_band": [
+   {
+    "risk_band": "High",
+    "loans": 82161,
+    "funded": 1355172050.0,
+    "ecl": 273069555.0750202,
+    "realised": 289531482.71029884
+   },
+   {
+    "risk_band": "Low",
+    "loans": 141887,
+    "funded": 2105309275.0,
+    "ecl": 99238836.6334213,
+    "realised": 94462298.9821986
+   },
+   {
+    "risk_band": "Medium",
+    "loans": 115100,
+    "funded": 1720575575.0,
+    "ecl": 180574343.8327085,
+    "realised": 190382561.5092994
+   }
+  ]
+ },
+ "segmentation": {
+  "k": 3,
+  "silhouette_by_k": {
+   "3": 0.16845934394212253,
+   "4": 0.12740213258732766,
+   "5": 0.12352607172950734,
+   "6": 0.1254929191550151,
+   "7": 0.1257517687161771
+  },
+  "segments": [
+   {
+    "id": 1,
+    "name": "Low FICO, low income",
+    "loans": 164436,
+    "share": 0.484850271857714,
+    "observed_default_rate": 0.20725388601036268,
+    "mean_pd": 0.20119509542574346,
+    "medians": {
+     "annual_inc": 52000.0,
+     "loan_amnt": 11200.0,
+     "dti": 20.84,
+     "fico_score": 677.0,
+     "revol_util": 63.6,
+     "credit_history_years": 13.666666666666666,
+     "acc_open_past_24mths": 4.0,
+     "tot_cur_bal": 46887.5
+    }
+   },
+   {
+    "id": 2,
+    "name": "High income, high total balances",
+    "loans": 85577,
+    "share": 0.2523293665302464,
+    "observed_default_rate": 0.14676840739918437,
+    "mean_pd": 0.14223482689531614,
+    "medians": {
+     "annual_inc": 110000.0,
+     "loan_amnt": 25000.0,
+     "dti": 17.54,
+     "fico_score": 692.0,
+     "revol_util": 63.3,
+     "credit_history_years": 19.0,
+     "acc_open_past_24mths": 4.0,
+     "tot_cur_bal": 272575.0
+    }
+   },
+   {
+    "id": 0,
+    "name": "Low utilisation, high FICO",
+    "loans": 89135,
+    "share": 0.2628203616120396,
+    "observed_default_rate": 0.1367925057497055,
+    "mean_pd": 0.13261303150396828,
+    "medians": {
+     "annual_inc": 60200.0,
+     "loan_amnt": 12000.0,
+     "dti": 15.52,
+     "fico_score": 717.0,
+     "revol_util": 27.9,
+     "credit_history_years": 15.25,
+     "acc_open_past_24mths": 5.0,
+     "tot_cur_bal": 61838.0
+    }
+   }
+  ]
+ },
+ "watchlist": [
+  {
+   "dimensions": [
+    "Loan purpose",
+    "FICO score"
+   ],
+   "segment": "Small business / Under 680",
+   "loans": 979,
+   "funded": 13728825.0,
+   "observed_default_rate": 0.3003064351378958,
+   "mean_pd": 0.29306078959862153,
+   "reasons": [
+    "Default rate well above average"
+   ]
+  },
+  {
+   "dimensions": [
+    "FICO score",
+    "Debt-to-income ratio"
+   ],
+   "segment": "Under 680 / 30 and over",
+   "loans": 15254,
+   "funded": 206460350.0,
+   "observed_default_rate": 0.2948079192342992,
+   "mean_pd": 0.2808473638250597,
+   "reasons": [
+    "Default rate well above average"
+   ]
+  },
+  {
+   "dimensions": [
+    "FICO score",
+    "Debt-to-income ratio"
+   ],
+   "segment": "Under 680 / 25-30",
+   "loans": 16318,
+   "funded": 226119050.0,
+   "observed_default_rate": 0.2650447358744944,
+   "mean_pd": 0.25856218862960134,
+   "reasons": [
+    "Default rate well above average"
+   ]
+  },
+  {
+   "dimensions": [
+    "Annual income",
+    "Debt-to-income ratio"
+   ],
+   "segment": "Under $30K / 30 and over",
+   "loans": 4220,
+   "funded": 30226100.0,
+   "observed_default_rate": 0.2609004739336493,
+   "mean_pd": 0.25772972784404374,
+   "reasons": [
+    "Default rate well above average"
+   ]
+  },
+  {
+   "dimensions": [
+    "Annual income",
+    "Debt-to-income ratio"
+   ],
+   "segment": "$30K-50K / 30 and over",
+   "loans": 14266,
+   "funded": 162951050.0,
+   "observed_default_rate": 0.256063367447077,
+   "mean_pd": 0.24418819366114253,
+   "reasons": [
+    "Default rate well above average"
+   ]
+  },
+  {
+   "dimensions": [
+    "FICO score",
+    "Debt-to-income ratio"
+   ],
+   "segment": "700-719 / 30 and over",
+   "loans": 8401,
+   "funded": 134147250.0,
+   "observed_default_rate": 0.20354719676229022,
+   "mean_pd": 0.17403693790653457,
+   "reasons": [
+    "Model under-predicts this group"
+   ]
+  }
+ ],
+ "drift": [
+  {
+   "quarter": "2014Q3",
+   "n": 25000,
+   "score_psi": 0.010861329959296237,
+   "mean_pd": 0.1634211808107475,
+   "max_feature_psi": 0.016385757828894353,
+   "top_features": [
+    {
+     "feature": "Accounts opened (last 24 months)",
+     "psi": 0.016385757828894353
+    },
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.0112259027701736
+    },
+    {
+     "feature": "Open credit accounts",
+     "psi": 0.010571354987361541
+    },
+    {
+     "feature": "FICO score",
+     "psi": 0.009512465063695654
+    },
+    {
+     "feature": "Loan term",
+     "psi": 0.00898978055766829
+    }
+   ],
+   "observed_default_rate": 0.16256,
+   "roc_auc": 0.684703290060597
+  },
+  {
+   "quarter": "2014Q4",
+   "n": 25000,
+   "score_psi": 0.0347501133504392,
+   "mean_pd": 0.1711954304046277,
+   "max_feature_psi": 0.04981186138764782,
+   "top_features": [
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.04981186138764782
+    },
+    {
+     "feature": "Debt-to-income ratio",
+     "psi": 0.042489038646647936
+    },
+    {
+     "feature": "Accounts opened (last 24 months)",
+     "psi": 0.028774895088964893
+    },
+    {
+     "feature": "Months since last delinquency",
+     "psi": 0.015046434055997957
+    },
+    {
+     "feature": "Loan term",
+     "psi": 0.013988149662449921
+    }
+   ],
+   "observed_default_rate": 0.16952,
+   "roc_auc": 0.6840809017854387
+  },
+  {
+   "quarter": "2015Q1",
+   "n": 25000,
+   "score_psi": 0.029237811165630012,
+   "mean_pd": 0.17033271768700603,
+   "max_feature_psi": 0.056797809483506004,
+   "top_features": [
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.056797809483506004
+    },
+    {
+     "feature": "Debt-to-income ratio",
+     "psi": 0.05081092643377881
+    },
+    {
+     "feature": "Accounts opened (last 24 months)",
+     "psi": 0.02665210449338682
+    },
+    {
+     "feature": "Loan term",
+     "psi": 0.017574433061695115
+    },
+    {
+     "feature": "Open credit accounts",
+     "psi": 0.016677419175486347
+    }
+   ],
+   "observed_default_rate": 0.17,
+   "roc_auc": 0.688880907158044
+  },
+  {
+   "quarter": "2015Q2",
+   "n": 25000,
+   "score_psi": 0.027722077960760746,
+   "mean_pd": 0.16994120988149414,
+   "max_feature_psi": 0.06096280402717211,
+   "top_features": [
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.06096280402717211
+    },
+    {
+     "feature": "Accounts opened (last 24 months)",
+     "psi": 0.04996957698151706
+    },
+    {
+     "feature": "Debt-to-income ratio",
+     "psi": 0.04940681567162934
+    },
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.02823851185359761
+    },
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.025877291099395183
+    }
+   ],
+   "observed_default_rate": 0.1778,
+   "roc_auc": 0.6838634856850628
+  },
+  {
+   "quarter": "2015Q3",
+   "n": 25000,
+   "score_psi": 0.019833047611572823,
+   "mean_pd": 0.16743907973797809,
+   "max_feature_psi": 0.06886667285142789,
+   "top_features": [
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.06886667285142789
+    },
+    {
+     "feature": "Debt-to-income ratio",
+     "psi": 0.054475307660042674
+    },
+    {
+     "feature": "Accounts opened (last 24 months)",
+     "psi": 0.042977610759971197
+    },
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.041195012735462486
+    },
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.0345629143131665
+    }
+   ],
+   "observed_default_rate": 0.17816,
+   "roc_auc": 0.7001910265556329
+  },
+  {
+   "quarter": "2015Q4",
+   "n": 25000,
+   "score_psi": 0.016263323799790987,
+   "mean_pd": 0.16574781850417153,
+   "max_feature_psi": 0.057051475375405065,
+   "top_features": [
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.057051475375405065
+    },
+    {
+     "feature": "Debt-to-income ratio",
+     "psi": 0.056347192549382655
+    },
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.055443217529408916
+    },
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.04372273835754792
+    },
+    {
+     "feature": "Accounts opened (last 24 months)",
+     "psi": 0.040815678387489646
+    }
+   ],
+   "observed_default_rate": null,
+   "roc_auc": null
+  },
+  {
+   "quarter": "2016Q1",
+   "n": 25000,
+   "score_psi": 0.009630126291203292,
+   "mean_pd": 0.1613469894223938,
+   "max_feature_psi": 0.06999131481402901,
+   "top_features": [
+    {
+     "feature": "Debt-to-income ratio",
+     "psi": 0.06999131481402901
+    },
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.06652414635778577
+    },
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.06138596735518181
+    },
+    {
+     "feature": "Accounts opened (last 24 months)",
+     "psi": 0.05947983058898429
+    },
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.0593902065806829
+    }
+   ],
+   "observed_default_rate": null,
+   "roc_auc": null
+  },
+  {
+   "quarter": "2016Q2",
+   "n": 25000,
+   "score_psi": 0.001568204178558722,
+   "mean_pd": 0.15682617903361742,
+   "max_feature_psi": 0.12041770170896064,
+   "top_features": [
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.12041770170896064
+    },
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.10516731034012382
+    },
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.08310867508543188
+    },
+    {
+     "feature": "Accounts opened (last 24 months)",
+     "psi": 0.05216512783930186
+    },
+    {
+     "feature": "Debt-to-income ratio",
+     "psi": 0.04703076977180883
+    }
+   ],
+   "observed_default_rate": null,
+   "roc_auc": null
+  },
+  {
+   "quarter": "2016Q3",
+   "n": 25000,
+   "score_psi": 0.006606799086761122,
+   "mean_pd": 0.16027221262215427,
+   "max_feature_psi": 0.10846738994142212,
+   "top_features": [
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.10846738994142212
+    },
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.08659835793818166
+    },
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.06719288538243828
+    },
+    {
+     "feature": "Accounts opened (last 24 months)",
+     "psi": 0.06169160274681411
+    },
+    {
+     "feature": "Mortgage accounts",
+     "psi": 0.05508203594383383
+    }
+   ],
+   "observed_default_rate": null,
+   "roc_auc": null
+  },
+  {
+   "quarter": "2016Q4",
+   "n": 25000,
+   "score_psi": 0.002708450210008132,
+   "mean_pd": 0.15110922860155554,
+   "max_feature_psi": 0.1100261890061056,
+   "top_features": [
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.1100261890061056
+    },
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.09395613012922831
+    },
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.06570561013246032
+    },
+    {
+     "feature": "Loan amount",
+     "psi": 0.05244874219751194
+    },
+    {
+     "feature": "Mortgage accounts",
+     "psi": 0.05053836266622823
+    }
+   ],
+   "observed_default_rate": null,
+   "roc_auc": null
+  },
+  {
+   "quarter": "2017Q1",
+   "n": 25000,
+   "score_psi": 0.00806982082358548,
+   "mean_pd": 0.1470211421697898,
+   "max_feature_psi": 0.11064082754512622,
+   "top_features": [
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.11064082754512622
+    },
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.10854788538355169
+    },
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.10138212677337538
+    },
+    {
+     "feature": "Mortgage accounts",
+     "psi": 0.048000568567459725
+    },
+    {
+     "feature": "Total revolving limit",
+     "psi": 0.043518974995512015
+    }
+   ],
+   "observed_default_rate": null,
+   "roc_auc": null
+  },
+  {
+   "quarter": "2017Q2",
+   "n": 25000,
+   "score_psi": 0.0075287585515613886,
+   "mean_pd": 0.14793766117431348,
+   "max_feature_psi": 0.13760192115035735,
+   "top_features": [
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.13760192115035735
+    },
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.1274431482791876
+    },
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.09657363531784699
+    },
+    {
+     "feature": "Mortgage accounts",
+     "psi": 0.06846466716542876
+    },
+    {
+     "feature": "Loan amount",
+     "psi": 0.050744234447829314
+    }
+   ],
+   "observed_default_rate": null,
+   "roc_auc": null
+  },
+  {
+   "quarter": "2017Q3",
+   "n": 25000,
+   "score_psi": 0.003176803241952366,
+   "mean_pd": 0.14980934421525197,
+   "max_feature_psi": 0.18277782990578983,
+   "top_features": [
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.18277782990578983
+    },
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.16931861164707512
+    },
+    {
+     "feature": "Mortgage accounts",
+     "psi": 0.0967955002134499
+    },
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.09286158695306909
+    },
+    {
+     "feature": "Loan amount",
+     "psi": 0.05706314011735277
+    }
+   ],
+   "observed_default_rate": null,
+   "roc_auc": null
+  },
+  {
+   "quarter": "2017Q4",
+   "n": 25000,
+   "score_psi": 0.013582149999959691,
+   "mean_pd": 0.14551181169637614,
+   "max_feature_psi": 0.3236991002479573,
+   "top_features": [
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.3236991002479573
+    },
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.32309274422551293
+    },
+    {
+     "feature": "FICO score",
+     "psi": 0.10768423319335121
+    },
+    {
+     "feature": "Total credit accounts",
+     "psi": 0.09273199141565268
+    },
+    {
+     "feature": "Mortgage accounts",
+     "psi": 0.09047425218819505
+    }
+   ],
+   "observed_default_rate": null,
+   "roc_auc": null
+  },
+  {
+   "quarter": "2018Q1",
+   "n": 25000,
+   "score_psi": 0.02242901896281654,
+   "mean_pd": 0.14503692331420537,
+   "max_feature_psi": 0.37793029652554866,
+   "top_features": [
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.37793029652554866
+    },
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.37395659468311715
+    },
+    {
+     "feature": "FICO score",
+     "psi": 0.150860101639442
+    },
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.11650979844242874
+    },
+    {
+     "feature": "Mortgage accounts",
+     "psi": 0.09645703807174198
+    }
+   ],
+   "observed_default_rate": null,
+   "roc_auc": null
+  },
+  {
+   "quarter": "2018Q2",
+   "n": 25000,
+   "score_psi": 0.01637124437208461,
+   "mean_pd": 0.14733743465204055,
+   "max_feature_psi": 0.3766297380596889,
+   "top_features": [
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.3766297380596889
+    },
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.3708224481395006
+    },
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.1387853593932952
+    },
+    {
+     "feature": "FICO score",
+     "psi": 0.11846743606433384
+    },
+    {
+     "feature": "Mortgage accounts",
+     "psi": 0.1163211125546122
+    }
+   ],
+   "observed_default_rate": null,
+   "roc_auc": null
+  },
+  {
+   "quarter": "2018Q3",
+   "n": 25000,
+   "score_psi": 0.03229421221289521,
+   "mean_pd": 0.13977668597531562,
+   "max_feature_psi": 0.32488993715170533,
+   "top_features": [
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.32488993715170533
+    },
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.32421469447654067
+    },
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.17149922241096882
+    },
+    {
+     "feature": "Total revolving limit",
+     "psi": 0.11006178619006349
+    },
+    {
+     "feature": "Mortgage accounts",
+     "psi": 0.1088797981799728
+    }
+   ],
+   "observed_default_rate": null,
+   "roc_auc": null
+  },
+  {
+   "quarter": "2018Q4",
+   "n": 25000,
+   "score_psi": 0.033435315345175534,
+   "mean_pd": 0.1391888820134659,
+   "max_feature_psi": 0.33364712877812086,
+   "top_features": [
+    {
+     "feature": "Bankcard utilisation",
+     "psi": 0.33364712877812086
+    },
+    {
+     "feature": "Revolving utilisation",
+     "psi": 0.32230991151365773
+    },
+    {
+     "feature": "Credit inquiries (last 6 months)",
+     "psi": 0.15269223670266885
+    },
+    {
+     "feature": "Total revolving limit",
+     "psi": 0.11816957140568972
+    },
+    {
+     "feature": "Mortgage accounts",
+     "psi": 0.11003872028994033
+    }
+   ],
+   "observed_default_rate": null,
+   "roc_auc": null
+  }
+ ],
+ "score_histogram": [
+  {
+   "from": 0.0,
+   "to": 0.025,
+   "n": 3955
+  },
+  {
+   "from": 0.025,
+   "to": 0.05,
+   "n": 18144
+  },
+  {
+   "from": 0.05,
+   "to": 0.07500000000000001,
+   "n": 30286
+  },
+  {
+   "from": 0.07500000000000001,
+   "to": 0.1,
+   "n": 37658
+  },
+  {
+   "from": 0.1,
+   "to": 0.125,
+   "n": 40849
+  },
+  {
+   "from": 0.125,
+   "to": 0.15000000000000002,
+   "n": 38892
+  },
+  {
+   "from": 0.15000000000000002,
+   "to": 0.17500000000000002,
+   "n": 35030
+  },
+  {
+   "from": 0.17500000000000002,
+   "to": 0.2,
+   "n": 29650
+  },
+  {
+   "from": 0.2,
+   "to": 0.225,
+   "n": 24229
+  },
+  {
+   "from": 0.225,
+   "to": 0.25,
+   "n": 19284
+  },
+  {
+   "from": 0.25,
+   "to": 0.275,
+   "n": 15220
+  },
+  {
+   "from": 0.275,
+   "to": 0.30000000000000004,
+   "n": 11680
+  },
+  {
+   "from": 0.30000000000000004,
+   "to": 0.325,
+   "n": 8998
+  },
+  {
+   "from": 0.325,
+   "to": 0.35000000000000003,
+   "n": 6752
+  },
+  {
+   "from": 0.35000000000000003,
+   "to": 0.375,
+   "n": 4980
+  },
+  {
+   "from": 0.375,
+   "to": 0.4,
+   "n": 3831
+  },
+  {
+   "from": 0.4,
+   "to": 0.42500000000000004,
+   "n": 2845
+  },
+  {
+   "from": 0.42500000000000004,
+   "to": 0.45,
+   "n": 2199
+  },
+  {
+   "from": 0.45,
+   "to": 0.47500000000000003,
+   "n": 1526
+  },
+  {
+   "from": 0.47500000000000003,
+   "to": 0.5,
+   "n": 1043
+  },
+  {
+   "from": 0.5,
+   "to": 0.525,
+   "n": 795
+  },
+  {
+   "from": 0.525,
+   "to": 0.55,
+   "n": 483
+  },
+  {
+   "from": 0.55,
+   "to": 0.5750000000000001,
+   "n": 340
+  },
+  {
+   "from": 0.5750000000000001,
+   "to": 0.6000000000000001,
+   "n": 216
+  }
+ ]
+}

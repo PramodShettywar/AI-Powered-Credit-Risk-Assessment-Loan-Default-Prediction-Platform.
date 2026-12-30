@@ -1,0 +1,11 @@
+{
+  "low_max_pd": 0.132,
+  "high_min_pd": 0.223,
+  "best_f1": 0.17722860813184113,
+  "derived_on": "validation",
+  "rules": {
+    "low_target_multiple_of_base_rate": 0.5,
+    "high_target_multiple_of_base_rate": 1.75
+  },
+  "base_rate": 0.167093763487268
+}
